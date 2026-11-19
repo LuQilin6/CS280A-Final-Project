@@ -1,0 +1,28 @@
+# Large media: share via Google Drive instead of git
+data/raw/*
+data/frames/*
+outputs/*
+!data/raw/.gitkeep
+!data/frames/.gitkeep
+!outputs/.gitkeep
+
+# Model weights and caches
+*.ckpt
+*.safetensors
+*.pth
+*.pt
+.cache/
+checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

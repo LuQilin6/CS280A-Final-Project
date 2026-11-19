@@ -1,0 +1,20 @@
+# Core
+torch
+torchvision
+numpy
+opencv-python
+scikit-image
+matplotlib
+imageio[ffmpeg]
+
+# Diffusion / stylization
+diffusers
+transformers
+accelerate
+controlnet-aux
+
+# Evaluation
+open_clip_torch
+
+# Notebooks
+jupyter

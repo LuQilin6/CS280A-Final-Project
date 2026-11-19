@@ -84,6 +84,27 @@ The core video is targeted for early December, followed by the paper and website
 - A **4-page workshop-style paper** describing the method, related work, metrics and ablations
 - A **project website** with the video, side-by-side comparisons and figures
 
+## Repository Layout
+
+```
+data/
+  raw/          # original video clips (not in git; share via Drive)
+  frames/       # extracted frames (not in git)
+  masks/        # hand-drawn zone masks
+  style_refs/   # reference images for each target world
+src/            # pipeline code: stylization, blending, consistency
+eval/           # metrics: CLIP score, SSIM, keypoints, warping error
+notebooks/      # experiments and figures
+outputs/        # generated stills and videos (not in git)
+```
+
+Set up the environment with:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
 ## Known Challenges
 
 - Flicker and identity drift across frames
