@@ -105,6 +105,26 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Data Preparation
+
+Run `notebooks/01_data_prep.ipynb` top to bottom (the logic lives in `src/data_prep.py`). Put the raw clips in `data/raw/videos/` and set the clips and zone polygons in the notebook's config cell. For each clip, it:
+
+1. extracts frames at 1024x576 and 10 fps, **tone-mapping iPhone HDR (HLG) to SDR** and **stabilizing** to frame 0 (the clips have 10–50 px of handheld drift)
+2. builds the zone mask from a normalized polygon
+3. builds a clean background plate with a temporal median
+4. auto-selects representative frames: `empty`, `inside`, `crossing` and `outside` the zone
+5. computes depth (Depth Anything V2) and Canny conditioning maps
+
+```
+data/frames/<clip>/frame_XXXXX.png           # stabilized working-res frames
+data/masks/<clip>_zone.png                   # fixed zone mask (0/255)
+data/plates/<clip>.png                       # clean background plate
+data/selected/<clip>/<role>_frame_XXXXX.png  # representative frames
+data/conditioning/<clip>/{depth,canny}/      # same filenames as the source images, plus plate.png
+data/manifest.json                           # all paths and settings; load with dp.load_manifest()
+outputs/figures/data_prep_<clip>.png         # contact sheet
+```
+
 ## Known Challenges
 
 - Flicker and identity drift across frames

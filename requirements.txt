@@ -18,3 +18,4 @@ open_clip_torch
 
 # Notebooks
 jupyter
+ipympl

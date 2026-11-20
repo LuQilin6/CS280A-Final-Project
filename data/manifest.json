@@ -1,0 +1,173 @@
+{
+  "config": {
+    "size": [
+      1024,
+      576
+    ],
+    "fps": 10,
+    "max_frames": null,
+    "stabilize": true,
+    "stab_crop": 0.04,
+    "hdr_exposure": 3.0,
+    "canny": [
+      100,
+      200
+    ],
+    "depth_model": "depth-anything/Depth-Anything-V2-Small-hf",
+    "device": "auto",
+    "plate_samples": 60,
+    "fg_thresh": 30,
+    "boundary_px": 15
+  },
+  "clips": {
+    "gateway_walk1": {
+      "video": "data/raw/videos/gateway_walk1.MOV",
+      "zone_polygon": [
+        [
+          0.34,
+          0.6
+        ],
+        [
+          0.62,
+          0.6
+        ],
+        [
+          0.7,
+          0.9
+        ],
+        [
+          0.26,
+          0.9
+        ]
+      ],
+      "num_frames": 107,
+      "frames_dir": "data/frames/gateway_walk1",
+      "zone_mask": "data/masks/gateway_walk1_zone.png",
+      "plate": "data/plates/gateway_walk1.png",
+      "selected": {
+        "empty": "data/frames/gateway_walk1/frame_00013.png",
+        "inside": "data/frames/gateway_walk1/frame_00103.png",
+        "outside": "data/frames/gateway_walk1/frame_00041.png"
+      },
+      "conditioning": {
+        "frame_00013": {
+          "canny": "data/conditioning/gateway_walk1/canny/frame_00013.png",
+          "depth": "data/conditioning/gateway_walk1/depth/frame_00013.png"
+        },
+        "frame_00103": {
+          "canny": "data/conditioning/gateway_walk1/canny/frame_00103.png",
+          "depth": "data/conditioning/gateway_walk1/depth/frame_00103.png"
+        },
+        "frame_00041": {
+          "canny": "data/conditioning/gateway_walk1/canny/frame_00041.png",
+          "depth": "data/conditioning/gateway_walk1/depth/frame_00041.png"
+        },
+        "plate": {
+          "canny": "data/conditioning/gateway_walk1/canny/plate.png",
+          "depth": "data/conditioning/gateway_walk1/depth/plate.png"
+        }
+      }
+    },
+    "gateway_walk2": {
+      "video": "data/raw/videos/gateway_walk2.MOV",
+      "zone_polygon": [
+        [
+          0.34,
+          0.5
+        ],
+        [
+          0.66,
+          0.5
+        ],
+        [
+          0.75,
+          0.85
+        ],
+        [
+          0.25,
+          0.85
+        ]
+      ],
+      "num_frames": 61,
+      "frames_dir": "data/frames/gateway_walk2",
+      "zone_mask": "data/masks/gateway_walk2_zone.png",
+      "plate": "data/plates/gateway_walk2.png",
+      "selected": {
+        "empty": "data/frames/gateway_walk2/frame_00056.png",
+        "crossing": "data/frames/gateway_walk2/frame_00009.png",
+        "outside": "data/frames/gateway_walk2/frame_00032.png"
+      },
+      "conditioning": {
+        "frame_00056": {
+          "canny": "data/conditioning/gateway_walk2/canny/frame_00056.png",
+          "depth": "data/conditioning/gateway_walk2/depth/frame_00056.png"
+        },
+        "frame_00009": {
+          "canny": "data/conditioning/gateway_walk2/canny/frame_00009.png",
+          "depth": "data/conditioning/gateway_walk2/depth/frame_00009.png"
+        },
+        "frame_00032": {
+          "canny": "data/conditioning/gateway_walk2/canny/frame_00032.png",
+          "depth": "data/conditioning/gateway_walk2/depth/frame_00032.png"
+        },
+        "plate": {
+          "canny": "data/conditioning/gateway_walk2/canny/plate.png",
+          "depth": "data/conditioning/gateway_walk2/depth/plate.png"
+        }
+      }
+    },
+    "gateway_walk3": {
+      "video": "data/raw/videos/gateway_walk3.MOV",
+      "zone_polygon": [
+        [
+          0.32,
+          0.0
+        ],
+        [
+          0.66,
+          0.0
+        ],
+        [
+          0.66,
+          1.0
+        ],
+        [
+          0.32,
+          1.0
+        ]
+      ],
+      "num_frames": 215,
+      "frames_dir": "data/frames/gateway_walk3",
+      "zone_mask": "data/masks/gateway_walk3_zone.png",
+      "plate": "data/plates/gateway_walk3.png",
+      "selected": {
+        "empty": "data/frames/gateway_walk3/frame_00003.png",
+        "inside": "data/frames/gateway_walk3/frame_00102.png",
+        "crossing": "data/frames/gateway_walk3/frame_00124.png",
+        "outside": "data/frames/gateway_walk3/frame_00061.png"
+      },
+      "conditioning": {
+        "frame_00003": {
+          "canny": "data/conditioning/gateway_walk3/canny/frame_00003.png",
+          "depth": "data/conditioning/gateway_walk3/depth/frame_00003.png"
+        },
+        "frame_00102": {
+          "canny": "data/conditioning/gateway_walk3/canny/frame_00102.png",
+          "depth": "data/conditioning/gateway_walk3/depth/frame_00102.png"
+        },
+        "frame_00124": {
+          "canny": "data/conditioning/gateway_walk3/canny/frame_00124.png",
+          "depth": "data/conditioning/gateway_walk3/depth/frame_00124.png"
+        },
+        "frame_00061": {
+          "canny": "data/conditioning/gateway_walk3/canny/frame_00061.png",
+          "depth": "data/conditioning/gateway_walk3/depth/frame_00061.png"
+        },
+        "plate": {
+          "canny": "data/conditioning/gateway_walk3/canny/plate.png",
+          "depth": "data/conditioning/gateway_walk3/depth/plate.png"
+        }
+      }
+    }
+  }
+}
