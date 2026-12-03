@@ -1,4 +1,6 @@
 # Core
+# On macOS 14 (Sonoma), use torch==2.6.0: newer builds crash on the Apple GPU (MPS)
+# with "MPSNDArray arrayViewWithShape:strides: unrecognized selector".
 torch
 torchvision
 numpy
