@@ -1,0 +1,13 @@
+# iPhone 17 Pro main camera ("24mm" in the Blackmagic Camera app), landscape 16:9 video.
+# The horizontal FOV is NOT calibrated. It is derived, see provenance.
+name: iphone17pro_24mm
+projection: perspective
+hfov_deg: 68
+lens_correction: on_in_app          # rectilinear output assumed (pinhole model)
+provenance:
+  hfov_deg:
+    kind: assumed
+    note: >
+      24 mm 35mm-equivalent on the 4:3 diagonal convention gives about 71 deg horizontal;
+      reduced by about 5% for any stabilisation crop. Replace with a measured value from a
+      ruler-at-known-distance calibration clip (planned).

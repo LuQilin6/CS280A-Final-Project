@@ -1,0 +1,60 @@
+species: dog
+common_name: Dog (Canis familiaris)
+
+geometry:
+  total_horizontal_fov_deg: 250
+  binocular_overlap_deg: 75
+  rear_blind_area_deg: 110
+
+spectral_vision:
+  receptor_count: 2
+  receptor_names: [S, L]
+  receptor_peaks_nm: [431, 555]     # text says 431/555; the chart says "about 430, 555"
+  uv_receptor_class: null           # not reported
+  color_mapping_model: dichromat_blue_yellow
+  # Display basis: each receptor channel is painted with this display colour.
+  # Chosen so that neutral grey stays grey (S + L = white).
+  display_basis:
+    S: [0.0, 0.0, 1.0]
+    L: [1.0, 1.0, 0.0]
+
+spatial_vision:
+  acuity_cpd: 8.3
+  acuity_distribution: horizontal_band
+  acuity_distribution_parameters:
+    peripheral_acuity_cpd: 4.15     # ASSUMED = half of peak
+    band_sigma_deg: 10              # ASSUMED half-width of the sharp band
+
+temporal_vision:
+  flicker_fusion_hz: 78
+
+lighting:
+  tapetum: true
+  relative_night_sensitivity: null
+  activity_pattern: day_and_night
+
+eye_structure:
+  type: camera_eye
+
+rendering:                          # engineering choices, NOT biology
+  vertical_fov_deg: 120
+  canvas_width_px: 3200
+  acuity_mtf_criterion: 0.1
+
+provenance:
+  biological_source: "docs/Dog vision.pdf (seelikeanimals.com printout, updated 2026-11-06; secondary source)"
+  fields:
+    geometry.total_horizontal_fov_deg: {kind: reported, page: 8, original: "250 deg"}
+    geometry.binocular_overlap_deg: {kind: reported, page: 8, original: "75 deg"}
+    geometry.rear_blind_area_deg: {kind: reported, page: 8, original: "110 deg"}
+    spectral_vision.receptor_peaks_nm: {kind: reported, page: 7, original: "431 and 555 nm (text); about 430, 555 (chart)"}
+    spatial_vision.acuity_cpd: {kind: reported, page: 8, original: "8.3 cycles per degree"}
+    spatial_vision.acuity_distribution: {kind: reported, page: 8, original: "no fovea: a horizontal band of sharp vision"}
+    spatial_vision.acuity_distribution_parameters.peripheral_acuity_cpd: {kind: assumed, note: "not in documents"}
+    spatial_vision.acuity_distribution_parameters.band_sigma_deg: {kind: assumed, note: "not in documents"}
+    temporal_vision.flicker_fusion_hz: {kind: reported, page: 8, original: "78 Hz"}
+    lighting.tapetum: {kind: reported, page: 8, original: "yes"}
+    spectral_vision.display_basis: {kind: assumed, note: "false-colour display choice, not biology"}
+    rendering.vertical_fov_deg: {kind: assumed, note: "placeholder; vertical FOV is not in the documents"}
+    rendering.canvas_width_px: {kind: assumed, note: "output resolution choice"}
+    rendering.acuity_mtf_criterion: {kind: assumed, note: "MTF value that defines the acuity cutoff"}

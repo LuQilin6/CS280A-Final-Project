@@ -1,0 +1,61 @@
+species: brown_rat
+common_name: Brown rat (Rattus norvegicus)
+
+geometry:
+  total_horizontal_fov_deg: 295
+  binocular_overlap_deg: 56
+  rear_blind_area_deg: 65
+
+spectral_vision:
+  receptor_count: 2
+  receptor_names: [UV, M]
+  receptor_peaks_nm: [358, 509]     # text says 358/509; the chart says "about 360, 510"
+  uv_receptor_class: true
+  color_mapping_model: dichromat_uv_green
+  # Same grey-preserving display basis as the dog; the UV channel is painted blue.
+  display_basis:
+    UV: [0.0, 0.0, 1.0]
+    M: [1.0, 1.0, 0.0]
+
+spatial_vision:
+  acuity_cpd: 1.5
+  acuity_distribution: horizontal_band
+  acuity_distribution_parameters:
+    peripheral_acuity_cpd: 0.75     # ASSUMED = half of peak
+    band_sigma_deg: 10              # ASSUMED half-width of the sharp band
+
+temporal_vision:
+  flicker_fusion_hz: 51
+
+lighting:
+  tapetum: false
+  relative_night_sensitivity: null
+  activity_pattern: night
+
+eye_structure:
+  type: camera_eye
+
+rendering:                          # engineering choices, NOT biology
+  vertical_fov_deg: 120
+  canvas_width_px: 1600
+  acuity_mtf_criterion: 0.1
+
+provenance:
+  biological_source: "docs/Brown rat vision.pdf (seelikeanimals.com printout, updated 2026-11-06; secondary source)"
+  fields:
+    geometry.total_horizontal_fov_deg: {kind: reported, page: 7, original: "295 deg"}
+    geometry.binocular_overlap_deg: {kind: reported, page: 7, original: "56 deg"}
+    geometry.rear_blind_area_deg: {kind: reported, page: 7, original: "65 deg"}
+    spectral_vision.receptor_peaks_nm: {kind: reported, page: 6, original: "358 and 509 nm (text); about 360, 510 (chart)"}
+    spatial_vision.acuity_cpd: {kind: reported, page: 6, original: "1.5 cycles per degree"}
+    spatial_vision.acuity_distribution: {kind: reported, page: 7, original: "no fovea: a horizontal band of sharp vision"}
+    spatial_vision.acuity_distribution_parameters.peripheral_acuity_cpd: {kind: assumed, note: "not in documents"}
+    spatial_vision.acuity_distribution_parameters.band_sigma_deg: {kind: assumed, note: "not in documents"}
+    temporal_vision.flicker_fusion_hz: {kind: reported, page: 7, original: "51 Hz"}
+    lighting.tapetum: {kind: reported, page: 8, original: "no"}
+    spectral_vision.display_basis: {kind: assumed, note: "false-colour display choice, not biology"}
+    rendering.vertical_fov_deg: {kind: assumed, note: "placeholder; vertical FOV is not in the documents"}
+    rendering.canvas_width_px: {kind: assumed, note: "output resolution choice"}
+    rendering.acuity_mtf_criterion: {kind: assumed, note: "MTF value that defines the acuity cutoff"}
+  known_document_issues:
+    - "Page 8 lists 'seen by one eye only 108 deg', which does not add up with 295 total and 56 binocular. Not used."

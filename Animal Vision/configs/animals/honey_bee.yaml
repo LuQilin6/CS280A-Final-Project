@@ -1,0 +1,69 @@
+species: honey_bee
+common_name: Western honey bee (Apis mellifera)
+
+geometry:
+  total_horizontal_fov_deg: null          # not in the documents; never invented
+  binocular_overlap_deg: null
+  binocular_overlap_range_deg: [50, 60]   # reported as a range
+  rear_blind_area_deg: null
+
+spectral_vision:
+  receptor_count: 3
+  receptor_names: [UV, B, G]
+  receptor_peaks_nm: [344, 436, 556]
+  uv_receptor_class: true
+  color_mapping_model: trichromat_uv_false_colour
+  # Human-readable false colour: UV -> blue, bee-blue -> green, bee-green -> red.
+  display_basis:
+    UV: [0.0, 0.0, 1.0]
+    B: [0.0, 1.0, 0.0]
+    G: [1.0, 0.0, 0.0]
+  # If the UV channel is unavailable, show the other channels with the UV contribution
+  # at zero in the display only (this is NOT a claim of zero UV reflectance).
+  missing_channel_display: zero
+
+spatial_vision:
+  acuity_cpd: 0.25
+  acuity_distribution: patch              # "a patch of sharp vision": not modelled yet
+  acuity_distribution_parameters: null
+
+temporal_vision:
+  flicker_fusion_hz: 220
+
+lighting:
+  tapetum: null
+  relative_night_sensitivity: 0.1
+  activity_pattern: day
+
+eye_structure:
+  type: compound_eye
+  interommatidial_angle_deg: 0.8
+  acceptance_angle_deg: null              # derived at run time from acuity (see compound_eye.py)
+  polarized_light_sensitivity: true       # reported; not simulated (needs polarization data)
+
+rendering:                                # engineering choices, NOT biology
+  vertical_fov_deg: 120
+  canvas_width_px: 1600
+  process_ppd: 20                         # a 0.8 deg cell is 16 px, so hexagons are visible
+  acuity_mtf_criterion: 0.1
+
+provenance:
+  biological_source: "docs/Bee vision.pdf (seelikeanimals.com printout, updated 2026-11-06; secondary source)"
+  fields:
+    spectral_vision.receptor_peaks_nm: {kind: reported, page: 6, original: "344, 436 and 556 nm (text); about 345, 435, 555 (chart)"}
+    spatial_vision.acuity_cpd: {kind: reported, page: 7, original: "0.25 cycles per degree"}
+    spatial_vision.acuity_distribution: {kind: reported, page: 7, original: "no fovea: a patch of sharp vision"}
+    geometry.binocular_overlap_range_deg: {kind: reported, page: 7, original: "50 to 60 deg"}
+    temporal_vision.flicker_fusion_hz: {kind: reported, page: 8, original: "220 Hz"}
+    lighting.relative_night_sensitivity: {kind: reported, page: 8, original: "0.1 times people"}
+    eye_structure.interommatidial_angle_deg: {kind: reported, page: 7, original: "Angle between facets 0.8 deg"}
+    eye_structure.acceptance_angle_deg: {kind: derived, note: "Gaussian MTF at the acuity cutoff equals the criterion; about 3.2 deg FWHM for 0.25 CPD at 0.1"}
+    eye_structure.polarized_light_sensitivity: {kind: reported, page: 8, original: "can tell which way light waves vibrate"}
+    spectral_vision.display_basis: {kind: assumed, note: "false-colour display choice, not biology"}
+    spectral_vision.missing_channel_display: {kind: assumed, note: "display choice when UV is unavailable"}
+    rendering.vertical_fov_deg: {kind: assumed, note: "placeholder; vertical FOV is not in the documents"}
+    rendering.process_ppd: {kind: assumed, note: "processing resolution choice"}
+    rendering.canvas_width_px: {kind: assumed, note: "output resolution choice"}
+    rendering.acuity_mtf_criterion: {kind: assumed, note: "MTF value that defines the acuity cutoff"}
+  known_document_issues:
+    - "0.8 deg facet spacing would allow about 0.6 CPD, but the stated acuity is 0.25 CPD: acuity is limited by the acceptance angle, not by sampling."

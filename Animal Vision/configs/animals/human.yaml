@@ -1,0 +1,50 @@
+# Human reference profile. Values from the "Eye facts" tables printed in the
+# dog/rat/bee PDFs (docs/*.pdf, seelikeanimals.com printouts).
+species: human
+common_name: Human (reference)
+
+geometry:
+  total_horizontal_fov_deg: 200
+  binocular_overlap_deg: 123
+  rear_blind_area_deg: 160
+
+spectral_vision:
+  receptor_count: 3
+  receptor_names: [S, M, L]
+  receptor_peaks_nm: [420, 530, 560]
+  uv_receptor_class: false
+  color_mapping_model: identity     # reference: colours pass through unchanged
+
+spatial_vision:
+  acuity_cpd: 64
+  acuity_distribution: uniform      # the real distribution is foveal (not implemented yet)
+  acuity_distribution_parameters: null
+
+temporal_vision:
+  flicker_fusion_hz: 60
+
+lighting:
+  tapetum: false
+  relative_night_sensitivity: 1.0
+  activity_pattern: day
+
+eye_structure:
+  type: camera_eye
+
+rendering:                          # engineering choices, NOT biology
+  vertical_fov_deg: 120
+  canvas_width_px: 2400
+  acuity_mtf_criterion: 0.1
+
+provenance:
+  biological_source: "docs/Dog vision.pdf p.8 (human column); peaks p.7"
+  fields:
+    geometry.total_horizontal_fov_deg: {kind: reported, page: 8, original: "200 deg"}
+    geometry.binocular_overlap_deg: {kind: reported, page: 8, original: "123 deg"}
+    geometry.rear_blind_area_deg: {kind: reported, page: 8, original: "160 deg"}
+    spectral_vision.receptor_peaks_nm: {kind: reported, page: 7, original: "about 420, 530, 560 nm"}
+    spatial_vision.acuity_cpd: {kind: reported, page: 8, original: "64 cycles per degree"}
+    temporal_vision.flicker_fusion_hz: {kind: reported, page: 8, original: "60 Hz"}
+    rendering.vertical_fov_deg: {kind: assumed, note: "placeholder; vertical FOV is not in the documents"}
+    rendering.canvas_width_px: {kind: assumed, note: "output resolution choice"}
+    rendering.acuity_mtf_criterion: {kind: assumed, note: "MTF value that defines the acuity cutoff"}

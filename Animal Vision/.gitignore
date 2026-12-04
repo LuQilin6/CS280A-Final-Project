@@ -1,0 +1,13 @@
+# Large or generated: keep out of git
+inputs/
+outputs/
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# macOS
+.DS_Store

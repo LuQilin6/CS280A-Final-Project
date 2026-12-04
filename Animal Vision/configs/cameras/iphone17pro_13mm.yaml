@@ -1,0 +1,14 @@
+# iPhone 17 Pro ultra-wide camera ("13mm" in the Blackmagic Camera app), landscape 16:9 video.
+# The horizontal FOV is NOT calibrated. It is derived, see provenance.
+name: iphone17pro_13mm
+projection: perspective
+hfov_deg: 103
+lens_correction: on_in_app          # rectilinear output assumed (pinhole model)
+provenance:
+  hfov_deg:
+    kind: assumed
+    note: >
+      13 mm 35mm-equivalent on the 4:3 diagonal convention gives about 106 deg horizontal;
+      reduced by about 5% for any stabilisation crop. Lens-corrected ultra-wide video is
+      stretched towards the edges, so the pinhole assumption is weaker here than for 24 mm.
+      Replace with a measured value from a calibration clip (planned).
